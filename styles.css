@@ -184,43 +184,64 @@ a { text-decoration: none; }
   position: relative;
   height: 100vh;
   height: 100svh;
-  background: #141414;
+  /* the photo's left and right edge colours, seen only when the
+     viewport is too wide for the photo to reach both sides */
+  background: linear-gradient(90deg, #232426 50%, #0e0f12 50%);
   overflow: hidden;
+  container-type: size;
 }
 .hero-cover .fig-img {
   position: absolute;
   inset: 0;
 }
-/* The source photograph is portrait (2000x2923) with the book in its
-   lower-centre, so on landscape viewports the cover crop is shifted
-   down to keep the whole book in frame; on portrait/square
-   viewports the crop is centred horizontally on the book. */
 .hero-cover .fig-img img {
-  object-position: 50% 62%;
+  object-position: 50% 63%; /* fallback without container units */
 }
-@media (min-aspect-ratio: 2/1) {
-  .hero-cover .fig-img img { object-position: 50% 60%; }
-}
-@media (max-aspect-ratio: 1/1) {
-  .hero-cover .fig-img img { object-position: 50% 50%; }
+/* The book fills the screen height, from the quote at the top of the
+   cover to the author name at the bottom.  --w is the photo's
+   rendered width (the photo is 2803x4096):
+   - normally the full screen width;
+   - taller screens: 190.5cqh, so the book stays as large (the sides
+     are cropped); phones cap it at 257cqw so the whole cover fits;
+   - very wide screens: capped at 193cqh, so the quote and author
+     name are not cut off.
+   The point 58.66% down the photo sits at the middle of the screen. */
+@supports (width: 1cqw) {
+  .hero-cover .fig-img img {
+    --w: max(68.5cqh, min(100cqw, 193cqh), min(190.5cqh, 257cqw));
+    inset: auto;
+    width: var(--w);
+    height: calc(var(--w) * 4096 / 2803);
+    left: calc(50% - var(--w) / 2);
+    top: clamp(100cqh - var(--w) * 4096 / 2803,
+               50cqh - var(--w) * 0.8572,
+               0px);
+  }
+  @container (min-aspect-ratio: 193/100) {
+    .hero-cover .fig-img img {
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+  }
 }
 .scroll-down {
   position: absolute;
   z-index: 2;
-  right: 26px;
-  bottom: 26px;
+  right: clamp(26px, 1.86vw, 32px);
+  bottom: clamp(26px, 1.86vw, 32px);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(10px, 0.7vw, 12px);
   color: #ffffff;
-  font-size: 12px;
+  font-size: clamp(12px, 0.84vw, 14px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 .scroll-circle {
-  width: 42px;
-  height: 42px;
+  width: clamp(42px, 2.9vw, 48px);
+  height: clamp(42px, 2.9vw, 48px);
   border: 2px solid #ffffff;
   border-radius: 50%;
   display: flex;
