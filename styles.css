@@ -939,3 +939,117 @@ a { text-decoration: none; }
   .watermark { font-size: 150px; top: auto; bottom: -30px; }
   .quote-text { min-height: 0; }
 }
+
+/* ---------- Motion: zoom, parallax and reveals ---------- */
+/* Active only while <html> has .fx (set in index.html unless the visitor
+   prefers reduced motion).  effects.js publishes scroll progress; the
+   amounts of movement are set here.  translate / scale are used rather
+   than transform, so existing transforms (the centred paperback title
+   and button) keep working. */
+
+/* Items appear one after another (effects.js adds .is-revealed and the
+   --delay of each one). */
+.fx [data-reveal]:not([data-reveal="words"]):not(.is-revealed) { opacity: 0; }
+.fx [data-reveal].is-revealed:not([data-reveal="words"]) {
+  animation: reveal-up .8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0ms) backwards;
+}
+.fx [data-reveal="pop"].is-revealed { animation-name: reveal-pop; }
+.fx [data-reveal="fade"].is-revealed { animation-name: reveal-fade; }
+/* headings: word by word */
+.fx [data-reveal="words"] .word { display: inline-block; opacity: 0; }
+.fx [data-reveal="words"].is-revealed .word {
+  opacity: 1;
+  animation: reveal-word .7s cubic-bezier(.2, .7, .2, 1)
+    calc(var(--delay, 0ms) + var(--i) * var(--step, 60ms)) backwards;
+}
+@keyframes reveal-up { from { opacity: 0; translate: 0 32px; } }
+@keyframes reveal-word { from { opacity: 0; translate: 0 .55em; } }
+@keyframes reveal-pop {
+  from { opacity: 0; scale: .4; }
+  70% { scale: 1.1; }
+}
+@keyframes reveal-fade { from { opacity: 0; } }
+
+/* Hero cover: once the photo has loaded it appears out of the dark and
+   zooms in to its framing...  (An overlay fades rather than the photo,
+   so the two-tone background never shows through the book.) */
+.fx .hero-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0e0f12;
+  pointer-events: none;
+}
+.fx .hero-cover.is-ready::before {
+  opacity: 0;
+  animation: hero-unveil 1.2s ease-out backwards;
+}
+.fx .hero-cover .fig-img img { transform-origin: 50% 58.66%; } /* the book */
+.fx .hero-cover.is-ready .fig-img img {
+  animation: hero-zoom-in 2.6s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+.fx .hero-cover:not(.is-ready) .scroll-down > span { opacity: 0; }
+.fx .hero-cover.is-ready .scroll-down > span {
+  animation: reveal-up .8s ease 1.4s backwards;
+}
+@keyframes hero-unveil { from { opacity: 1; } }
+@keyframes hero-zoom-in { from { scale: .9; } }
+/* ...on wide screens the zoomed-out photo ends short of the sides, so its
+   edges are feathered until it reaches them */
+@property --edge { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@container (min-aspect-ratio: 17/10) {
+  .fx .hero-cover.is-ready .fig-img {
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) * 3), #000 calc(100% - var(--edge) * 3), transparent calc(100% - var(--edge)));
+    mask-image: linear-gradient(90deg, transparent var(--edge), #000 calc(var(--edge) * 3), #000 calc(100% - var(--edge) * 3), transparent calc(100% - var(--edge)));
+    animation: hero-edges 2.6s cubic-bezier(.22, .61, .36, 1) backwards;
+  }
+}
+@keyframes hero-edges { from { --edge: 5%; } }
+
+/* ...then on scroll it lags behind the page, zooms further and dims. */
+.fx .hero-cover .fig-img {
+  translate: 0 calc(var(--hero-p, 0) * 35%);
+  scale: calc(1 + var(--hero-p, 0) * .18);
+}
+.fx .hero-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000000;
+  opacity: calc(var(--hero-p, 0) * .5);
+  pointer-events: none;
+}
+.fx .hero-cover .scroll-down { opacity: calc(1 - var(--hero-p, 0) * 4); }
+
+/* Contents photo: a slow zoom while the card slides over it (less on
+   tall screens, where the whole book is framed). */
+.fx .toc .toc-preview img { scale: calc(1 + var(--pin-p, 0) * var(--zoom, .14)); }
+@media (max-aspect-ratio: 87/100) {
+  .fx .toc .toc-preview img { --zoom: .05; }
+}
+
+/* Photos drift inside their frames. */
+.fx .buy-img img {
+  scale: 1.08;
+  translate: 0 calc(var(--view-p, 0) * -3.5%);
+}
+.fx .about-photo img {
+  transform-origin: 50% 25%; /* keeps the top of the head in frame */
+  scale: 1.12;
+  translate: 0 calc(var(--view-p, 0) * -2.5%);
+}
+
+/* Decorations move at their own speeds. */
+.fx .praise-quote-bg-1 { translate: 0 calc(var(--view-p, 0) * -120px); }
+.fx .praise-quote-bg-2 { translate: 0 calc(var(--view-p, 0) * -220px); }
+.fx .signup .watermark { translate: calc(var(--view-p, 0) * 30vw) 0; }
+.fx .signup .free-tag { translate: 0 calc(var(--view-p, 0) * 60px); }
+.fx .signup .arrow-deco-1 { translate: 0 calc(var(--view-p, 0) * 90px); }
+.fx .signup .arrow-deco-2 { translate: 0 calc(var(--view-p, 0) * -50px); }
+
+@media print {
+  .fx [data-reveal],
+  .fx [data-reveal] .word { opacity: 1 !important; animation: none !important; }
+}
