@@ -1,4 +1,6 @@
-/* Trapped! — landing page built from the Figma design (1279px frame, 1024px container) */
+/* Trapped! — landing page built from the Figma design.
+   Full-bleed section backgrounds, 1024px centred content container,
+   images re-exported from the Figma file (scripts/export-figma-images.py). */
 @font-face {
   font-family: "Cooper Hewitt";
   src: url("assets/fonts/CooperHewitt-Bold.otf") format("opentype");
@@ -51,9 +53,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Full-bleed page: section backgrounds (hero image, gradient band,
+   praise, buy, signup, footer) span the whole viewport width at any
+   screen size.  Content stays centred through the 1024px .container
+   and the per-section max-widths below. */
 .page {
-  max-width: 1279px;
-  margin: 0 auto;
+  width: 100%;
   background: #ffffff;
 }
 
@@ -76,8 +81,11 @@ a { text-decoration: none; }
   border: 0;
 }
 
-/* Figma image fills: the <img> is sized/positioned with the exact
-   fractions from the design's image-fill transform. */
+/* Figma image fills: images are re-exported from the Figma file at
+   their slot's aspect ratio (see scripts/export-figma-images.py) and
+   shown with object-fit: cover, so they are cropped -- never
+   stretched -- if a slot's box differs slightly.  Per-slot focal
+   points are set with object-position below. */
 .fig-img {
   position: relative;
   overflow: hidden;
@@ -85,11 +93,13 @@ a { text-decoration: none; }
 }
 .fig-img img {
   position: absolute;
-  width: var(--w, 100%);
-  height: var(--h, 100%);
-  left: var(--l, 0%);
-  top: var(--t, 0%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
 }
 
 /* ---------- Buttons ---------- */
@@ -169,17 +179,34 @@ a { text-decoration: none; }
   color: #ffffff;
 }
 
-/* ---------- Hero cover ---------- */
+/* ---------- Hero cover (first section: full viewport) ---------- */
 .hero-cover {
   position: relative;
-  height: 800px;
+  height: 100vh;
+  height: 100svh;
+  background: #141414;
+  overflow: hidden;
 }
 .hero-cover .fig-img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+/* The source photograph is portrait (2000x2923) with the book in its
+   lower-centre, so on landscape viewports the cover crop is shifted
+   down to keep the whole book in frame; on portrait/square
+   viewports the crop is centred horizontally on the book. */
+.hero-cover .fig-img img {
+  object-position: 50% 62%;
+}
+@media (min-aspect-ratio: 2/1) {
+  .hero-cover .fig-img img { object-position: 50% 60%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-cover .fig-img img { object-position: 50% 50%; }
 }
 .scroll-down {
   position: absolute;
+  z-index: 2;
   right: 26px;
   bottom: 26px;
   display: inline-flex;
@@ -392,7 +419,7 @@ a { text-decoration: none; }
 }
 .praise-quote-bg svg { width: 100%; height: 100%; }
 .praise-quote-bg-1 { left: 7px; top: -24px; }
-.praise-quote-bg-2 { left: 1094px; top: 264px; }
+.praise-quote-bg-2 { right: -40px; top: 264px; }
 
 .praise-card {
   position: relative;
@@ -441,7 +468,8 @@ a { text-decoration: none; }
 }
 .praise-arrow {
   position: absolute;
-  right: 211px;
+  /* 33px right of the centred praise card, at any viewport width */
+  left: calc(50% + 364px);
   top: 715px;
   width: 64px;
   height: 64px;
@@ -642,6 +670,7 @@ a { text-decoration: none; }
   border-radius: 10px;
   flex: none;
 }
+.about-photo img { object-position: 50% 38%; }
 .about-divider {
   width: 0;
   border-left: 2px solid var(--border-faint);
@@ -797,7 +826,8 @@ a { text-decoration: none; }
 }
 .watermark {
   position: absolute;
-  left: 111px;
+  /* keeps the Figma position relative to the centred content column */
+  left: max(16px, calc(50% - 529px));
   top: 619px;
   font-family: var(--heading);
   font-size: 245px;
@@ -842,7 +872,7 @@ a { text-decoration: none; }
 }
 
 @media (max-width: 900px) {
-  .hero-cover { height: auto; aspect-ratio: 1024 / 800; }
+  /* .hero-cover stays full-viewport (100svh) at every size */
   .toc-preview { height: auto; aspect-ratio: 1024 / 700; }
   .mini-quotes { flex-direction: column; align-items: center; }
   .feature-row { flex-wrap: wrap; justify-content: center; }
