@@ -53,10 +53,10 @@ EXPORTS = {
     # (previously it was forced into the paperback's landscape crop).
     "ebook.jpg": (
         "5abedd9be17bb4f38a4960f58e22de24e7691ef0", None, 1000, 85),
-    # Table-of-contents preview (1024x700): whole photograph,
-    # object-fit: cover trims the small excess height.
+    # Table-of-contents photo (full screen): whole photograph at its
+    # original 1920px width, object-fit: cover frames it.
     "toc-preview.jpg": (
-        "6d2f110f10420521fafa97df8a927ad5093ff529", None, 1600, 85),
+        "6d2f110f10420521fafa97df8a927ad5093ff529", None, None, 85),
     # First-chapter eReader (281x389 portrait): a portrait slice of
     # the landscape photograph centred on the eReader
     # (its measured centre is at 41.6% of the width).

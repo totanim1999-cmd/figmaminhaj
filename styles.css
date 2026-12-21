@@ -529,16 +529,24 @@ a { text-decoration: none; }
 }
 
 /* ---------- Table of contents ---------- */
-.toc-preview {
-  height: 700px;
+/* The photo is one full screen and stays pinned while the card scrolls
+   over it.  flow-root keeps the card's bottom margin inside the
+   section, so the photo is still behind it. */
+.toc { display: flow-root; }
+.toc .toc-preview {
+  position: sticky;
+  top: 0;
   width: 100%;
+  height: 100vh;
+  height: 100svh;
 }
 .toc-card {
   position: relative;
   z-index: 2;
   width: 820px;
   max-width: calc(100% - 48px);
-  margin: -341px auto 0;
+  /* the gap above leaves the photo alone on screen for a moment */
+  margin: 20vh auto 120px;
   background: #ffffff;
   border: 1px solid var(--border-faint);
   border-radius: 10px;
@@ -882,6 +890,13 @@ a { text-decoration: none; }
 .footer a:hover { color: #ffffff; }
 
 /* ---------- Responsive ---------- */
+/* Tall screens: a full-screen photo would crop the sides off the book,
+   so the photo is only tall enough to show all of it, and scrolls
+   normally. */
+@media (max-aspect-ratio: 87/100) {
+  .toc .toc-preview { position: relative; height: 115vw; }
+  .toc-card { margin: -24px auto 48px; }
+}
 @media (max-width: 1100px) {
   .praise-arrow { display: none; }
   .signup-content { flex-direction: column; align-items: center; }
@@ -894,7 +909,6 @@ a { text-decoration: none; }
 
 @media (max-width: 900px) {
   /* .hero-cover stays full-viewport (100svh) at every size */
-  .toc-preview { height: auto; aspect-ratio: 1024 / 700; }
   .mini-quotes { flex-direction: column; align-items: center; }
   .feature-row { flex-wrap: wrap; justify-content: center; }
   .feature-card { width: min(300px, 100%); }
