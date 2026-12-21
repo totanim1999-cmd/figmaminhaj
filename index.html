@@ -9,12 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Montserrat:ital,wght@0,500;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+  /* Motion effects (styles.css + effects.js) only if the visitor allows motion */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("fx");
+  }
+</script>
 </head>
 <body>
 <div class="page" id="top">
 
     <!-- ===== Hero cover image (full viewport) ===== -->
-    <section class="hero-cover" aria-label="Trapped! book cover">
+    <section class="hero-cover" data-scroll="hero" aria-label="Trapped! book cover">
       <div class="fig-img">
         <img src="assets/images/book-mockup.jpg" alt="Trapped! book by Nathan Joblin standing on dark steps" fetchpriority="high">
       </div>
@@ -31,21 +37,21 @@
 
       <section class="hero-content" id="hero-content">
         <div class="hero-text">
-          <h1>Do You Feel Lost in the Life of Your Own Making?</h1>
-          <p>The weight of being a provider and constantly measuring our success by what we &ldquo;do&rdquo; in the world can lead us to dark places. It&rsquo;s time to break free and gain a deeper connection to your life by discovering what makes you tick.</p>
+          <h1 data-reveal="words">Do You Feel Lost in the Life of Your Own Making?</h1>
+          <p data-reveal>The weight of being a provider and constantly measuring our success by what we &ldquo;do&rdquo; in the world can lead us to dark places. It&rsquo;s time to break free and gain a deeper connection to your life by discovering what makes you tick.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-main" href="#buy">Buy Now
+          <a class="btn btn-main" href="#buy" data-reveal>Buy Now
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h13"/><path d="m9.5 3.5 4.5 4.5-4.5 4.5"/></svg>
           </a>
-          <a class="btn btn-alt" href="#inside">Learn More
+          <a class="btn btn-alt" href="#inside" data-reveal>Learn More
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h13"/><path d="m9.5 3.5 4.5 4.5-4.5 4.5"/></svg>
           </a>
         </div>
       </section>
 
       <section class="mini-quotes" aria-label="Advance praise">
-        <article class="quote-block">
+        <article class="quote-block" data-reveal>
           <span class="quote-icon" aria-hidden="true">
             <svg viewBox="0 0 20 18" fill="#00998c"><path d="M8 18c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3C5.6 3.9 4.5 5.6 4.3 7H8v11Zm12 0c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3c-2.4.9-3.5 2.6-3.7 4H20v11Z"/></svg>
           </span>
@@ -61,7 +67,7 @@
           </div>
         </article>
 
-        <article class="quote-block">
+        <article class="quote-block" data-reveal>
           <span class="quote-icon" aria-hidden="true">
             <svg viewBox="0 0 20 18" fill="#00998c"><path d="M8 18c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3C5.6 3.9 4.5 5.6 4.3 7H8v11Zm12 0c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3c-2.4.9-3.5 2.6-3.7 4H20v11Z"/></svg>
           </span>
@@ -80,22 +86,22 @@
 
       <section class="features" id="features">
         <div class="features-inner">
-          <h2 class="features-heading">My journey to reclaiming happiness and personal freedom through a simple, easy-to-follow framework will guide you to&hellip;</h2>
+          <h2 class="features-heading" data-reveal="words">My journey to reclaiming happiness and personal freedom through a simple, easy-to-follow framework will guide you to&hellip;</h2>
 
           <div class="feature-row">
-            <article class="feature-card">
+            <article class="feature-card" data-reveal>
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ee4c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.1a5 5 0 1 1 7.5 6.5Z"/><path d="M3.5 12h4l1.5-2.5 2 4L12.5 12h8"/></svg>
               </span>
               <p>Assess, understand, and heal unhealthy patterns keeping you stuck</p>
             </article>
-            <article class="feature-card">
+            <article class="feature-card" data-reveal>
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="#ee4c33"><path d="M12 2.2c.6 3.5-.5 5.2-2 7C8.7 10.8 7 12.6 7 15.2A5 5 0 0 0 12 20a5 5 0 0 0 5-4.8c0-1.5-.6-2.7-1.3-3.9-.2 1-1 1.6-1.9 1.9.3-2.7-.5-5.4-1.8-8C11.5 4 11.8 3 12 2.2Z"/><path d="M12 20a2.6 2.6 0 0 1-2.6-2.6c0-1.3 1-2.1 2.6-3.9 1.6 1.8 2.6 2.6 2.6 3.9A2.6 2.6 0 0 1 12 20Z" fill="#fff" opacity=".85"/></svg>
               </span>
               <p>Work with anger, frustration, and other challenging emotions</p>
             </article>
-            <article class="feature-card">
+            <article class="feature-card" data-reveal>
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ee4c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.8-3 2.9-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.6c2.3.2 4.1 1.6 4.9 4.4"/></svg>
               </span>
@@ -104,13 +110,13 @@
           </div>
 
           <div class="feature-row feature-row-2">
-            <article class="feature-card">
+            <article class="feature-card" data-reveal>
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ee4c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#ee4c33"/></svg>
               </span>
               <p>Build upon your successes to live a life of meaning and purpose</p>
             </article>
-            <article class="feature-card">
+            <article class="feature-card" data-reveal>
               <span class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ee4c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12c-1.8 4.4-9.3 9-9.3 9Z"/><path d="m9.5 12 2 2 3.5-4"/></svg>
               </span>
@@ -122,7 +128,7 @@
     </div>
 
     <!-- ===== Advanced praise (dark teal) ===== -->
-    <section class="praise" id="praise" aria-label="Advanced praise">
+    <section class="praise" id="praise" data-scroll="view" aria-label="Advanced praise">
       <span class="praise-quote-bg praise-quote-bg-1" aria-hidden="true">
         <svg viewBox="0 0 20 18" fill="#ebfffd"><path d="M8 18c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3C5.6 3.9 4.5 5.6 4.3 7H8v11Zm12 0c-4.4 0-8-3.6-8-8 0-5 3-8.6 7-10l1 3c-2.4.9-3.5 2.6-3.7 4H20v11Z"/></svg>
       </span>
@@ -132,13 +138,13 @@
 
       <div class="container">
       <div class="section-heading light">
-        <p class="section-label">Praises</p>
-        <h2>What People are Saying About This Book</h2>
+        <p class="section-label" data-reveal>Praises</p>
+        <h2 data-reveal="words">What People are Saying About This Book</h2>
       </div>
 
-      <article class="praise-card">
+      <article class="praise-card" data-reveal>
         <p class="praise-text">As a psychotherapist, I&rsquo;m grateful to Nathan Joblin for writing Trapped!. This material is timely, given that some of our culture&rsquo;s voices can mischaracterize the masculine as solely toxic, leaving many feeling misunderstood and maligned. This book speaks to the need for compassion, courage, and strength in addressing the healing and health of the masculine. Nathan Joblin&rsquo;s work is a pathway forward for men looking to shift/free themselves toward a new paradigm of grounding their lives in purpose, meaning, and love. Trapped! is a must-read to awaken and support the heroic masculine, a crucial and valuable part of the human collective.</p>
-        <div class="praise-author">
+        <div class="praise-author" data-reveal>
           <span class="fig-img praise-photo">
             <img src="assets/images/praiser-natasha.jpg" loading="lazy" decoding="async" alt="Natasha Senra-Pereira">
           </span>
@@ -150,12 +156,12 @@
       </article>
 
 
-      <div class="praise-dots" id="praiseDots" aria-hidden="true">
+      <div class="praise-dots" id="praiseDots" aria-hidden="true" data-reveal="fade">
         <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
       </div>
       </div>
 
-      <button type="button" class="praise-arrow" id="praiseArrow" aria-label="Next praise">
+      <button type="button" class="praise-arrow" id="praiseArrow" aria-label="Next praise" data-reveal="fade">
         <svg viewBox="0 0 24 24" fill="none" stroke="#b5f2ed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
       </button>
     </section>
@@ -163,19 +169,19 @@
     <!-- ===== Table of contents ===== -->
     <!-- The book photo fills the screen; scrolling on brings the
          "What's Inside?" card up over it. -->
-    <section class="toc" id="inside" aria-label="Inside the book">
+    <section class="toc" id="inside" data-scroll="pin" aria-label="Inside the book">
       <div class="fig-img toc-preview">
         <img src="assets/images/toc-preview.jpg" loading="lazy" decoding="async" alt="Open copy of Trapped! showing the table of contents">
       </div>
 
       <div class="toc-card">
         <div class="section-heading">
-          <p class="section-label">What&rsquo;s Inside?</p>
-          <h2>Table of Contents</h2>
+          <p class="section-label" data-reveal>What&rsquo;s Inside?</p>
+          <h2 data-reveal="words">Table of Contents</h2>
         </div>
 
         <div class="chapter-list" id="chapterList">
-          <div class="chapter open">
+          <div class="chapter open" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="true">
               <span class="ch-num">Chapter 1</span>
               <span class="ch-titlewrap">
@@ -185,77 +191,77 @@
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 2</span>
               <span class="ch-titlewrap"><span class="ch-title">Digging Up the Roots of Dysfunction</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 3</span>
               <span class="ch-titlewrap"><span class="ch-title">Healthier, Happier, and More Present</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 4</span>
               <span class="ch-titlewrap"><span class="ch-title">Respect the Life That You Have Built</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 5</span>
               <span class="ch-titlewrap"><span class="ch-title">Question Your Assumptions</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 6</span>
               <span class="ch-titlewrap"><span class="ch-title">Observe What&rsquo;s Present</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 7</span>
               <span class="ch-titlewrap"><span class="ch-title">Own Your Power</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 8</span>
               <span class="ch-titlewrap"><span class="ch-title">Face Your Fears</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 9</span>
               <span class="ch-titlewrap"><span class="ch-title">Open Up to Connection</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 10</span>
               <span class="ch-titlewrap"><span class="ch-title">Create Momentum</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 11</span>
               <span class="ch-titlewrap"><span class="ch-title">Explore Your Purpose</span></span>
               <span class="ch-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="chapter">
+          <div class="chapter" data-reveal>
             <button type="button" class="chapter-head" aria-expanded="false">
               <span class="ch-num">Chapter 12</span>
               <span class="ch-titlewrap"><span class="ch-title">Ever-Expanding You</span></span>
@@ -270,25 +276,25 @@
     <section class="buy" id="buy">
       <div class="container">
       <div class="section-heading">
-        <p class="section-label">Buying Options</p>
-        <h2>Grab Your Copy Now</h2>
+        <p class="section-label" data-reveal>Buying Options</p>
+        <h2 data-reveal="words">Grab Your Copy Now</h2>
       </div>
-      <p class="buy-support">Available in two different formats&mdash;paperback and eBook. Buy the format you prefer to read.</p>
+      <p class="buy-support" data-reveal>Available in two different formats&mdash;paperback and eBook. Buy the format you prefer to read.</p>
 
       <div class="buy-cards">
-        <article class="buy-card buy-paperback">
-          <div class="fig-img buy-img">
+        <article class="buy-card buy-paperback" data-reveal>
+          <div class="fig-img buy-img" data-scroll="view">
             <img src="assets/images/paperback.jpg" loading="lazy" decoding="async" alt="Trapped! paperback book on a laptop">
           </div>
           <span class="buy-tint" aria-hidden="true"></span>
-          <h3 class="buy-card-title">Paperback</h3>
-          <a class="btn btn-secondary" href="#signup">Buy Now
+          <h3 class="buy-card-title" data-reveal>Paperback</h3>
+          <a class="btn btn-secondary" href="#signup" data-reveal>Buy Now
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h13"/><path d="m9.5 3.5 4.5 4.5-4.5 4.5"/></svg>
           </a>
         </article>
 
-        <article class="buy-card buy-ebook">
-          <div class="fig-img buy-img">
+        <article class="buy-card buy-ebook" data-reveal>
+          <div class="fig-img buy-img" data-scroll="view">
             <img src="assets/images/ebook.jpg" loading="lazy" decoding="async" alt="Trapped! eBook on a tablet">
           </div>
         </article>
@@ -301,27 +307,27 @@
     <!-- ===== About the author ===== -->
     <section class="about" id="about">
       <div class="section-heading">
-        <p class="section-label">About the Author</p>
-        <h2>Nathan Joblin</h2>
+        <p class="section-label" data-reveal>About the Author</p>
+        <h2 data-reveal="words">Nathan Joblin</h2>
       </div>
 
       <div class="about-content">
-        <div class="fig-img about-photo">
+        <div class="fig-img about-photo" data-scroll="view" data-reveal>
           <img src="assets/images/author-nathan.jpg" loading="lazy" decoding="async" alt="Portrait of Nathan Joblin">
         </div>
         <span class="about-divider" aria-hidden="true"></span>
         <div class="about-text">
-          <p class="about-lead">Nathan Joblin is COO + Co-Founder of Modern Wisdom Press.</p>
-          <p class="about-body">His passion for simplicity and all things operational has included decades of experience in the publishing, nonprofit, and educational sectors, where he has directed production, finance, and administration for a number of organizations.<br>Nathan&rsquo;s journey to becoming a published book author inspires him to support clients in overcoming the inherent obstacles to getting a book into the world. His expert skills and passion for streamlining the publishing process empower first-time authors to transform their manuscripts into bestselling books.</p>
-          <h3 class="about-connect">Connect with Nathan</h3>
+          <p class="about-lead" data-reveal>Nathan Joblin is COO + Co-Founder of Modern Wisdom Press.</p>
+          <p class="about-body" data-reveal>His passion for simplicity and all things operational has included decades of experience in the publishing, nonprofit, and educational sectors, where he has directed production, finance, and administration for a number of organizations.<br>Nathan&rsquo;s journey to becoming a published book author inspires him to support clients in overcoming the inherent obstacles to getting a book into the world. His expert skills and passion for streamlining the publishing process empower first-time authors to transform their manuscripts into bestselling books.</p>
+          <h3 class="about-connect" data-reveal>Connect with Nathan</h3>
           <div class="social-row">
-            <a class="social-icon" href="#" aria-label="Nathan Joblin on Instagram">
+            <a class="social-icon" href="#" data-reveal="pop" aria-label="Nathan Joblin on Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#808080" stroke="none"/></svg>
             </a>
-            <a class="social-icon" href="#" aria-label="Nathan Joblin on LinkedIn">
+            <a class="social-icon" href="#" data-reveal="pop" aria-label="Nathan Joblin on LinkedIn">
               <svg viewBox="0 0 24 24" fill="#808080" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
             </a>
-            <a class="social-icon" href="#" aria-label="Nathan Joblin on Facebook">
+            <a class="social-icon" href="#" data-reveal="pop" aria-label="Nathan Joblin on Facebook">
               <svg viewBox="0 0 24 24" fill="#808080" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2.5H14c-2.8 0-4 2-4 4.3v1.7H7.5V12H10v9.5h4V12h2.6l.4-3.5H14Z"/></svg>
             </a>
           </div>
@@ -332,27 +338,27 @@
   </div>
 
     <!-- ===== Sign up ===== -->
-    <section class="signup" id="signup">
+    <section class="signup" id="signup" data-scroll="view">
       <div class="signup-content">
         <div class="ereader-wrap">
-          <div class="fig-img ereader">
+          <div class="fig-img ereader" data-reveal>
             <img src="assets/images/first-chapter.jpg" loading="lazy" decoding="async" alt="First chapter of Trapped! on an eReader">
           </div>
-          <span class="free-tag">Free</span>
-          <svg class="arrow-deco arrow-deco-1" viewBox="0 0 82 86" fill="none" aria-hidden="true">
+          <span class="free-tag" data-reveal="pop">Free</span>
+          <svg class="arrow-deco arrow-deco-1" data-reveal="pop" viewBox="0 0 82 86" fill="none" aria-hidden="true">
             <path d="M18 78c22-6 40-22 46-46" stroke="#ee4c33" stroke-width="5" stroke-linecap="round"/>
             <path d="M52 22l14 6-3 15-11-9Z" fill="#ee4c33"/>
           </svg>
-          <svg class="arrow-deco arrow-deco-2" viewBox="0 0 34 48" fill="none" aria-hidden="true">
+          <svg class="arrow-deco arrow-deco-2" data-reveal="pop" viewBox="0 0 34 48" fill="none" aria-hidden="true">
             <path d="M28 6C20 18 14 26 6 34" stroke="#ee4c33" stroke-width="5" stroke-linecap="round"/>
             <path d="M2 24l10 12 10-7-8-6Z" fill="#ee4c33" transform="translate(2 4)"/>
           </svg>
         </div>
 
         <div class="signup-block">
-          <h2>Sign up now and get the <span class="teal">first chapter</span> for free</h2>
+          <h2 data-reveal="words">Sign up now and get the <span class="teal">first chapter</span> for free</h2>
           <form class="signup-form" id="signupForm" novalidate>
-            <div class="form-row">
+            <div class="form-row" data-reveal>
               <label class="sr-only" for="email">Your email</label>
               <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email" required>
               <button type="submit" class="btn btn-main btn-signup">Sign Up
@@ -360,7 +366,7 @@
               </button>
             </div>
             <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-            <p class="terms">By signing up, you agree to our <a href="#signup">Terms of Service.</a></p>
+            <p class="terms" data-reveal>By signing up, you agree to our <a href="#signup">Terms of Service.</a></p>
           </form>
         </div>
       </div>
@@ -376,5 +382,6 @@
 
 </div>
 <script src="script.js"></script>
+<script src="effects.js" onerror="document.documentElement.classList.remove('fx')"></script>
 </body>
 </html>
