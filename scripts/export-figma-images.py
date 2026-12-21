@@ -37,9 +37,9 @@ OUT_DIR = ROOT / "assets" / "images"
 #                     (left, top, right, bottom) or None, max width px,
 #                     jpeg quality)
 EXPORTS = {
-    # Hero: the full 2803x4096 book-on-steps photograph.  It is shown
-    # full-viewport with object-fit: cover, so it must stay uncropped;
-    # CSS object-position (per orientation) keeps the book in frame.
+    # Hero: the full 2803x4096 book-on-steps photograph.  It must stay
+    # uncropped: the hero CSS in styles.css sizes and positions it
+    # around the book using the source's aspect ratio and focal point.
     "book-mockup.jpg": (
         "9bfd21c0d12237e8c4a663eb63a425db9d5b0f76", None, 2000, 80),
     # Paperback card (407x549 portrait): Figma fill region of the
