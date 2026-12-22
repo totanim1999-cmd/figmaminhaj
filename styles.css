@@ -507,11 +507,19 @@ a { text-decoration: none; }
 .praise-arrow svg { width: 26px; height: 26px; margin-left: 3px; }
 .praise-arrow:hover { background: rgba(255,255,255,.1); }
 
+.praise-arrow-prev {
+  left: auto;
+  right: calc(50% + 364px);
+}
+.praise-arrow-prev svg { margin-left: 0; margin-right: 3px; }
+.praise-card { transition: opacity .22s ease; }
+.praise-card.is-switching { opacity: 0.25; }
+
 .praise-dots {
   margin-top: 40px;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
   gap: 14px;
 }
 .praise-dots .dot {
@@ -520,7 +528,11 @@ a { text-decoration: none; }
   border-radius: 3px;
   background: var(--teal-medium);
   transition: all .25s ease;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
+.praise-dots .dot:hover { background: var(--teal-light); }
 .praise-dots .dot.active {
   width: 14px;
   height: 14px;
@@ -1048,6 +1060,103 @@ a { text-decoration: none; }
 .fx .signup .free-tag { translate: 0 calc(var(--view-p, 0) * 60px); }
 .fx .signup .arrow-deco-1 { translate: 0 calc(var(--view-p, 0) * 90px); }
 .fx .signup .arrow-deco-2 { translate: 0 calc(var(--view-p, 0) * -50px); }
+
+.chapter-head-static {
+  cursor: default;
+}
+.buy-card-price {
+  position: absolute;
+  top: 41.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+.form-msg a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #e1f6fa 0%, #ffffff 36%);
+}
+.legal-header {
+  border-bottom: 1px solid var(--border-faint);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+.legal-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  gap: 16px;
+}
+.legal-brand {
+  font-family: var(--heading);
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--teal-dark);
+  letter-spacing: -0.02em;
+}
+.legal-back {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.legal-main {
+  flex: 1;
+  width: 100%;
+  padding: 64px 24px 96px;
+}
+.legal-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border-faint);
+  border-radius: 10px;
+  padding: 56px 48px;
+}
+.legal-card .section-label {
+  text-align: left;
+  margin-bottom: 16px;
+}
+.legal-card h1 {
+  font-family: var(--heading);
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+.legal-body h2 {
+  font-family: var(--heading);
+  font-size: 22px;
+  color: var(--teal-dark);
+  margin: 28px 0 10px;
+}
+.legal-body h3 {
+  font-size: 17px;
+  color: var(--ink);
+  margin: 20px 0 8px;
+}
+.legal-body p {
+  font-size: 16px;
+  line-height: 27px;
+  color: var(--body);
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) {
+  .legal-card { padding: 32px 24px; }
+}
 
 @media print {
   .fx [data-reveal],
